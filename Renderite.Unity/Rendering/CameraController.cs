@@ -152,6 +152,8 @@ namespace Renderite.Unity
 
                 if (_prevContext != null)
                     RenderContextHelper.BeginRenderContext(_prevContext.Value);
+                else
+                    RenderContextHelper.EndCurrentRenderContext();
 
                 if (DoubleBuffer)
                 {
