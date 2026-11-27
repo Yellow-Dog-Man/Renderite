@@ -191,10 +191,7 @@ public class CameraPortal : MonoBehaviour
 
         RenderingManager.Instance?.Stats?.CameraPortalRendered();
 
-        if (originalContext != null)
-            RenderContextHelper.BeginRenderContext(originalContext.Value);
-        else
-            RenderContextHelper.EndCurrentRenderContext();
+        RenderContextHelper.RestoreRenderContext(originalContext);
     }
 
     void RenderReflection(Camera reflectionCamera, Rect viewPort)

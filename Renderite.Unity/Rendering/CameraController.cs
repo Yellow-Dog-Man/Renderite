@@ -150,10 +150,7 @@ namespace Renderite.Unity
                     _previousLayers.Clear();
                 }
 
-                if (_prevContext != null)
-                    RenderContextHelper.BeginRenderContext(_prevContext.Value);
-                else
-                    RenderContextHelper.EndCurrentRenderContext();
+                RenderContextHelper.RestoreRenderContext(_prevContext);
 
                 if (DoubleBuffer)
                 {
