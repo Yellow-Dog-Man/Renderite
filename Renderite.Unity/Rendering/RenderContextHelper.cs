@@ -49,6 +49,14 @@ namespace Renderite.Unity
             _currentContext = null;
         }
 
+        public static void RestoreRenderContext(RenderingContext? previousContext)
+        {
+            if (previousContext != null)
+                BeginRenderContext(previousContext.Value);
+            else
+                EndCurrentRenderContext();
+        }
+
         public static void RegisterRenderContextEvents(RenderingContext context, RenderingContextHandler handler)
         {
             if (!renderingContexts.TryGetValue(context, out var handlers))

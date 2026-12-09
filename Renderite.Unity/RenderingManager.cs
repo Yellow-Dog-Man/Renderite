@@ -1198,10 +1198,7 @@ namespace Renderite.Unity
                 CameraRenderer.Render(task);
 
             // Make sure to always end the last render context
-            if (previousContext != null)
-                RenderContextHelper.BeginRenderContext(previousContext.Value);
-            else
-                RenderContextHelper.EndCurrentRenderContext();
+            RenderContextHelper.RestoreRenderContext(previousContext);
         }
 
         void ProcessReadbackTasks(List<RenderTextureReadbackTask> readbackTasks)
