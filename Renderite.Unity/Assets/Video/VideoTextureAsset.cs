@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Renderite.Unity
 {
-    public class VideoTextureAsset : Asset
+    public class VideoTextureAsset : Asset, IReadbackTexture
     {
         public UnityEngine.Texture Texture => _playbackInstance?.Texture;
 
@@ -158,6 +158,11 @@ namespace Renderite.Unity
             loaded.instanceChanged = true;
 
             RenderingManager.Instance.SendAssetUpdate(loaded);
+        }
+
+        public void Handle(TextureReadbackTask task)
+        {
+            
         }
     }
 }
