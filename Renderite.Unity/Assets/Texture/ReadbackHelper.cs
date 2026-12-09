@@ -33,9 +33,11 @@ namespace Renderite.Unity
 
             var source = texture;
 
-            // We currently always create render textures as HDR which are in linear space
+            // When the readback format is not HDR (linear space), we assume it's expected in sRGB
+            // If the texture is not in sRGB space (e.g. with RenderTextures, which will currently
+            // always be HDR.
             // If the readback format is not HDR, we want to perform sRGB conversion on the GPU
-            if (!task.readbackFormat.IsHDR())
+            if (!task.readbackFormat.IsHDR() && !texture.graphicsFormat.IsSRGB())
             {
                 var requestedFormat = RenderTextureFormat.Default;
 

@@ -445,6 +445,50 @@ namespace Renderite.Unity
             }
         }
 
+        public static bool IsSRGB(this UnityEngine.Experimental.Rendering.GraphicsFormat format)
+        {
+            switch(format)
+            {
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.R8_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_SRGB:
+
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.B8G8R8_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.B8G8R8A8_SRGB:
+
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.A2R10G10B10_XRSRGBPack32:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.R10G10B10_XRSRGBPack32:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.A10R10G10B10_XRSRGBPack32:
+
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_DXT1_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_DXT3_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_DXT5_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_BC7_SRGB:
+
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGB_PVRTC_2Bpp_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGB_PVRTC_4Bpp_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_PVRTC_2Bpp_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_PVRTC_4Bpp_SRGB:
+
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGB_ETC2_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGB_A1_ETC2_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_ETC2_SRGB:
+
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_ASTC4X4_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_ASTC5X5_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_ASTC6X6_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_ASTC8X8_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_ASTC10X10_SRGB:
+                case UnityEngine.Experimental.Rendering.GraphicsFormat.RGBA_ASTC12X12_SRGB:
+
+                    return true;
+
+                default:
+                    return false;
+            }
+        }
+
         public static Renderite.Shared.TextureFormat ToEngine(this UnityEngine.Experimental.Rendering.GraphicsFormat format)
         {
             switch (format)
