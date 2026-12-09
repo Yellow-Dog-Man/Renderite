@@ -5,6 +5,10 @@ on:
     types:
       - created
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   build-nuget:
     name: 'Build NuGet package and push it.'
