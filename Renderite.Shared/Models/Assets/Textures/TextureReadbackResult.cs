@@ -5,10 +5,9 @@ using System.Text;
 namespace Renderite.Shared
 {
     /// <summary>
-    /// Indicates that readback from a render texture has completed and the buffer data can be
-    /// processed and disposed.
+    /// Indicates that readback from a texture has completed and the buffer data can be processed and disposed.
     /// </summary>
-    public class RenderTextureReadbackResult : AssetCommand
+    public class TextureReadbackResult : AssetCommand
     {
         /// <summary>
         /// Unique ID for the readback task. This will match the same value of the readback task

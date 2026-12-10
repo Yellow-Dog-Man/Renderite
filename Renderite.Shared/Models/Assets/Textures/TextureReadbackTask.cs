@@ -5,12 +5,23 @@ using System.Text;
 namespace Renderite.Shared
 {
     /// <summary>
-    /// Request to read back texture data from a given render texture. 
+    /// Request to read back texture data from a given texture (depending on derived type)
     /// This should use async GPU readbacks for efficiency on the renderer.
-    /// It will give whatever data is currently in the render texture
+    /// It will give whatever data is currently in the texture
     /// </summary>
-    public class RenderTextureReadbackTask : AssetCommand
+    public class TextureReadbackTask : AssetCommand
     {
+        public enum TextureReadbackType : byte
+        {
+            RenderTexture,
+            VideoTexture
+        }
+
+        /// <summary>
+        /// The type of the texture that's being read back
+        /// </summary>
+        public TextureReadbackType textureType;
+
         /// <summary>
         /// Unique ID for the readback task. Since this process is asynchronous and can take several frames
         /// and there can be multiple concurrent requests (even for the same render texture), we need to
@@ -34,6 +45,7 @@ namespace Renderite.Shared
         {
             base.Pack(ref packer);
 
+            packer.Write(textureType);
             packer.Write(readbackTaskId);
             packer.Write(resultData);
             packer.Write(readbackFormat);
@@ -43,6 +55,7 @@ namespace Renderite.Shared
         {
             base.Unpack(ref packer);
 
+            packer.Read(ref textureType);
             packer.Read(ref readbackTaskId);
             packer.Read(ref resultData);
             packer.Read(ref readbackFormat);

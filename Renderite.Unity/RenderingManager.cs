@@ -1201,11 +1201,25 @@ namespace Renderite.Unity
             RenderContextHelper.RestoreRenderContext(previousContext);
         }
 
-        void ProcessReadbackTasks(List<RenderTextureReadbackTask> readbackTasks)
+        void ProcessReadbackTasks(List<TextureReadbackTask> readbackTasks)
         {
             foreach (var task in readbackTasks)
             {
-                var asset = RenderTextures.GetAsset(task.assetId);
+                IReadbackTexture asset;
+
+                switch(task.textureType)
+                {
+                    case TextureReadbackTask.TextureReadbackType.RenderTexture:
+                        asset = RenderTextures.GetAsset(task.assetId);
+                        break;
+
+                    case TextureReadbackTask.TextureReadbackType.VideoTexture:
+                        asset = VideoTextures.GetAsset(task.assetId);
+                        break;
+
+                    default:
+                        throw new ArgumentException($"Invalid readback texture type: {task.textureType}");
+                }
 
                 if(asset != null)
                     asset.Handle(task);
@@ -1215,7 +1229,7 @@ namespace Renderite.Unity
                     // unload is through background, it's possible for texture to be unloaded while there's
                     // still a pending readback, so we handle this explicitly
                     // We simply send back message indicating that readback failed
-                    var result = new RenderTextureReadbackResult();
+                    var result = new TextureReadbackResult();
 
                     result.assetId = task.assetId;
                     result.readbackTaskId = task.readbackTaskId;

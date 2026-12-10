@@ -8,9 +8,11 @@ using UnityEngine;
 
 namespace Renderite.Unity
 {
-    public class VideoTextureAsset : Asset
+    public class VideoTextureAsset : Asset, IReadbackTexture
     {
         public UnityEngine.Texture Texture => _playbackInstance?.Texture;
+
+        RenderTexture _sRGB_Readback;
 
         static DateTime _lastLoad;
 
@@ -79,6 +81,8 @@ namespace Renderite.Unity
                 UnityEngine.Object.Destroy((UnityEngine.Object)_playbackInstance);
 
             _playbackInstance = null;
+
+            ReadbackHelper.FreeReadback(ref _sRGB_Readback);
         }
 
         IEnumerator Load(VideoTextureLoad load)
@@ -158,6 +162,14 @@ namespace Renderite.Unity
             loaded.instanceChanged = true;
 
             RenderingManager.Instance.SendAssetUpdate(loaded);
+        }
+
+        public void Handle(TextureReadbackTask task)
+        {
+            if (task.textureType != TextureReadbackTask.TextureReadbackType.VideoTexture)
+                throw new InvalidOperationException($"Texture readback task is not for a video texture");
+
+            ReadbackHelper.HandleReadback(task, AssetId, Texture, ref _sRGB_Readback);
         }
     }
 }

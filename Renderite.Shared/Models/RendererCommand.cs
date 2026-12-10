@@ -68,11 +68,12 @@ namespace Renderite.Shared
                 typeof(SetCubemapResult),
                 typeof(UnloadCubemap),
 
+                typeof(TextureReadbackTask),
+                typeof(TextureReadbackResult),
+
                 typeof(SetRenderTextureFormat),
                 typeof(RenderTextureResult),
                 typeof(UnloadRenderTexture),
-                typeof(RenderTextureReadbackTask),
-                typeof(RenderTextureReadbackResult),
 
                 typeof(SetDesktopTextureProperties),
                 typeof(DesktopTexturePropertiesUpdate),

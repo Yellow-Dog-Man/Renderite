@@ -30,7 +30,7 @@ namespace Renderite.Shared
         
         public List<CameraRenderTask> renderTasks;
 
-        public List<RenderTextureReadbackTask> readbackTasks;
+        public List<TextureReadbackTask> readbackTasks;
 
         public override void Pack(ref MemoryPacker packer)
         {
