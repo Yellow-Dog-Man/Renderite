@@ -10,7 +10,7 @@ namespace Renderite.Unity
     public static class ReadbackHelper
     {
         public static void HandleReadback(TextureReadbackTask task, int assetId, UnityEngine.Texture texture,
-            ref UnityEngine.RenderTexture _sRGB_Readback)
+            ref UnityEngine.RenderTexture _readbackBlit)
         {
             // Capture the task data. Since this is async processing, the task will be disposed before this completes
             // so we need to capture it here
@@ -33,13 +33,15 @@ namespace Renderite.Unity
 
             var source = texture;
 
+            var readbackSupported = SystemInfo.IsFormatSupported(texture.graphicsFormat, UnityEngine.Experimental.Rendering.FormatUsage.ReadPixels);
+
             // When the readback format is not HDR (linear space), we assume it's expected in sRGB
             // If the texture is not in sRGB space (e.g. with RenderTextures, which will currently
             // always be HDR.
             // If the readback format is not HDR, we want to perform sRGB conversion on the GPU
-            if (!task.readbackFormat.IsHDR() && !texture.graphicsFormat.IsSRGB())
+            if (!readbackSupported || (!task.readbackFormat.IsHDR() && !texture.graphicsFormat.IsSRGB()))
             {
-                var requestedFormat = RenderTextureFormat.Default;
+                var requestedFormat = task.readbackFormat.IsHDR() ? RenderTextureFormat.DefaultHDR : RenderTextureFormat.Default;
 
                 switch (task.readbackFormat)
                 {
@@ -48,14 +50,14 @@ namespace Renderite.Unity
                         break;
                 }
 
-                if (_sRGB_Readback == null ||
-                    _sRGB_Readback.format != requestedFormat ||
-                    _sRGB_Readback.width != texture.width ||
-                    _sRGB_Readback.height != texture.height)
+                if (_readbackBlit == null ||
+                    _readbackBlit.format != requestedFormat ||
+                    _readbackBlit.width != texture.width ||
+                    _readbackBlit.height != texture.height)
                 {
-                    FreeReadback(ref _sRGB_Readback);
+                    FreeReadback(ref _readbackBlit);
 
-                    _sRGB_Readback = RenderTexture.GetTemporary(new RenderTextureDescriptor()
+                    _readbackBlit = RenderTexture.GetTemporary(new RenderTextureDescriptor()
                     {
                         width = texture.width,
                         height = texture.height,
@@ -74,9 +76,9 @@ namespace Renderite.Unity
                     });
                 }
 
-                Graphics.Blit(texture, _sRGB_Readback);
+                Graphics.Blit(texture, _readbackBlit);
 
-                source = _sRGB_Readback;
+                source = _readbackBlit;
             }
 
             AsyncGPUReadback.RequestIntoNativeArray(ref buffer, source, 0, task.readbackFormat.ToUnity(), readbackResult =>
@@ -89,12 +91,12 @@ namespace Renderite.Unity
             });
         }
 
-        public static void FreeReadback(ref UnityEngine.RenderTexture _sRGB_Readback)
+        public static void FreeReadback(ref UnityEngine.RenderTexture _readbackBlit)
         {
-            if (_sRGB_Readback != null)
+            if (_readbackBlit != null)
             {
-                RenderTexture.ReleaseTemporary(_sRGB_Readback);
-                _sRGB_Readback = null;
+                RenderTexture.ReleaseTemporary(_readbackBlit);
+                _readbackBlit = null;
             }
         }
     }

@@ -12,7 +12,7 @@ namespace Renderite.Unity
     {
         public RenderTexture Texture { get; private set; }
 
-        RenderTexture _sRGB_Readback;
+        RenderTexture _readbackBlit;
 
         public void Handle(SetRenderTextureFormat format)
         {
@@ -34,7 +34,7 @@ namespace Renderite.Unity
             if (task.textureType != TextureReadbackTask.TextureReadbackType.RenderTexture)
                 throw new InvalidOperationException($"Texture readback task is not for a render texture");
 
-            ReadbackHelper.HandleReadback(task, AssetId, Texture, ref _sRGB_Readback);
+            ReadbackHelper.HandleReadback(task, AssetId, Texture, ref _readbackBlit);
         }
 
         void ApplyUpdate(object untypedFormat)
@@ -77,12 +77,18 @@ namespace Renderite.Unity
 
         void Destroy()
         {
-            ReadbackHelper.FreeReadback(ref _sRGB_Readback);
+            if(_readbackBlit != null)
+                AssetIntegrator.EnqueueDelayedRemoval(FreeReadback);            
 
             if (Texture == null)
                 return;
 
             UnityEngine.Object.Destroy(Texture);
+        }
+
+        void FreeReadback()
+        {
+            ReadbackHelper.FreeReadback(ref _readbackBlit);
         }
     }
 }

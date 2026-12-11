@@ -12,7 +12,7 @@ namespace Renderite.Unity
     {
         public UnityEngine.Texture Texture => _playbackInstance?.Texture;
 
-        RenderTexture _sRGB_Readback;
+        RenderTexture _readbackBlit;
 
         static DateTime _lastLoad;
 
@@ -82,8 +82,15 @@ namespace Renderite.Unity
 
             _playbackInstance = null;
 
-            ReadbackHelper.FreeReadback(ref _sRGB_Readback);
+            if (_readbackBlit != null)
+                AssetIntegrator.EnqueueDelayedRemoval(FreeReadback);
         }
+
+        void FreeReadback()
+        {
+            ReadbackHelper.FreeReadback(ref _readbackBlit);
+        }
+
 
         IEnumerator Load(VideoTextureLoad load)
         {
@@ -169,7 +176,7 @@ namespace Renderite.Unity
             if (task.textureType != TextureReadbackTask.TextureReadbackType.VideoTexture)
                 throw new InvalidOperationException($"Texture readback task is not for a video texture");
 
-            ReadbackHelper.HandleReadback(task, AssetId, Texture, ref _sRGB_Readback);
+            ReadbackHelper.HandleReadback(task, AssetId, Texture, ref _readbackBlit);
         }
     }
 }
