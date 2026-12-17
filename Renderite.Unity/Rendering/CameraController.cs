@@ -35,6 +35,15 @@ namespace Renderite.Unity
         {
             try
             {
+                if (Texture == null)
+                {
+                    // With a null texture, the camera will render to the screen:
+                    // https://docs.unity3d.com/2019.4/Documentation/ScriptReference/Camera-targetTexture.html
+                    // Disable it and leave it to CameraManager.ApplyState to re-enable it after a texture is assigned.
+                    Camera.enabled = false;
+                    return;
+                }
+
                 if (!RenderShadows)
                 {
                     _prevShadowQuality = UnityEngine.QualitySettings.shadows;
