@@ -26,3 +26,6 @@ https://github.com/Yellow-Dog-Man/Renderite.Unity.Renderer
 > If you'd like to contribute and learn more, please read the guidelines in the Unity Renderer repo above!
 >
 > This repository follows the same rules and guidelines.
+
+### Generative AI contribution policy
+Any contributions to this and other `Yellow-Dog-Man` public repositories must follow our code contribution policy. Please read the policy here before contributing: https://policies.resonite.com/CodeContributorAI_Policy
