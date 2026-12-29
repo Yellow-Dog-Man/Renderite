@@ -96,6 +96,7 @@ namespace Renderite.Shared
                 typeof(ViveControllerState),
                 typeof(WindowsMR_ControllerState),
                 typeof(FrameControllerState),
+                typeof(ViveFocus3ControllerState),
             });
         }
     }
